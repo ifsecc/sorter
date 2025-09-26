@@ -1,0 +1,11 @@
+mini_dw:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: service-account
+      keyfile: /keys/gcp.json
+      project: your-gcp-project
+      dataset: mini_dw
+      threads: 4
+      location: EU

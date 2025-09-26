@@ -1,0 +1,5 @@
+#Dockerfile
+FROM python:3.11-slim
+WORKDIR /usr/app
+RUN pip install --no-cache-dir dbt-bigquery==1.8.2
+COPY dbt /usr/app/dbt

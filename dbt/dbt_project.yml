@@ -1,0 +1,8 @@
+name: "mini_dw"
+version: "1.0"
+profile: "mini_dw"
+models:
+  mini_dw:
+    +materialized: table
+    staging:
+      +materialized: view

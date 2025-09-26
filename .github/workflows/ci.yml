@@ -1,0 +1,13 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  lint-and-dbt-compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install sqlfluff dbt-bigquery
+      - run: sqlfluff lint dbt --dialect bigquery
+      - run: dbt deps --project-dir dbt
+      - run: dbt compile --project-dir dbt
